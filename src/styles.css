@@ -2,21 +2,21 @@
 /* Lenia Sans — body / UI */
 @font-face {
   font-family: 'Lenia Sans';
-  src: url('/fonts/LeniaSans-Regular.ttf') format('truetype');
+  src: url('/fonts/LeniaSans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Lenia Sans';
-  src: url('/fonts/LeniaSans-Medium.ttf') format('truetype');
+  src: url('/fonts/LeniaSans-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Lenia Sans';
-  src: url('/fonts/LeniaSans-SemiBold.ttf') format('truetype');
+  src: url('/fonts/LeniaSans-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 /* Lenia Soft Bold — display / headings */
 @font-face {
   font-family: 'Lenia Soft';
-  src: url('/fonts/LeniaSoft-Bold.ttf') format('truetype');
+  src: url('/fonts/LeniaSoft-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -1003,7 +1003,8 @@ button:hover .roll-b {
 .email {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(38px, 7.2vw, 100px);
+  /* the longest unbreakable part ("directorsubikshan") is ~8.8em wide, so cap it to the screen */
+  font-size: clamp(24px, min(7.2vw, calc((100vw - 48px) / 9)), 100px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -1547,7 +1548,10 @@ button:hover .roll-b {
   }
   .work-head,
   .work-row {
-    grid-template-columns: 80px 1fr 300px 32px;
+    grid-template-columns: 64px minmax(0, 1fr) 350px 32px;
+  }
+  .wr-cat {
+    white-space: nowrap;
   }
   .work-row {
     font-size: 32px;
@@ -1660,7 +1664,7 @@ button:hover .roll-b {
     margin-top: 50px;
   }
   .work-row {
-    grid-template-columns: 70px 1fr 24px;
+    grid-template-columns: 70px minmax(0, 1fr) 24px;
     grid-template-areas:
       'thumb title arrow'
       'thumb cat arrow';
@@ -1676,9 +1680,18 @@ button:hover .roll-b {
   .wr-title {
     grid-area: title;
   }
+  .wr-title {
+    overflow-wrap: anywhere;
+  }
   .wr-cat {
     grid-area: cat;
     font-size: 18px;
+    white-space: normal;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .tag {
+    white-space: nowrap;
   }
   .wr-arrow {
     grid-area: arrow;
@@ -1746,7 +1759,15 @@ button:hover .roll-b {
   .socials {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
+    gap: 4px 18px;
+  }
+  /* bigger tap areas for fingers */
+  .social,
+  .back-link {
+    padding: 12px 4px;
+  }
+  .nav-link {
+    padding: 4px 0;
   }
   .footer-right {
     text-align: center;
@@ -1852,6 +1873,47 @@ button:hover .roll-b {
   }
   .np-thumb {
     display: none;
+  }
+}
+
+/* Small phones (iPhone SE, compact Androids) */
+@media (max-width: 479px) {
+  .eyebrow-title,
+  .project-title,
+  .np-title {
+    font-size: clamp(34px, 11.5vw, 52px);
+  }
+  .service-list {
+    font-size: clamp(28px, 9.6vw, 38px);
+  }
+  .work-row {
+    grid-template-columns: 60px minmax(0, 1fr) 18px;
+    column-gap: 14px;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .wr-thumb {
+    width: 60px;
+    height: 80px;
+  }
+  .wr-cat {
+    font-size: 16px;
+  }
+  .chapter-head h3 {
+    font-size: 30px;
+  }
+  .intro-quote {
+    font-size: 22px;
+  }
+}
+
+/* Large monitors: use a little more of the width */
+@media (min-width: 1600px) {
+  :root {
+    --container: 1320px;
+  }
+  .pill {
+    max-width: calc(var(--container) - 48px);
   }
 }
 

@@ -66,16 +66,30 @@ export function SplitChars({ text, as: Tag = 'h2', className = '', step = 28, de
   const [ref, inView] = useInView()
   const ready = useReady()
   let n = 0
+  // Group words so a lone "(" sticks to the next word and ")" to the previous one —
+  // on narrow screens the brackets never wrap onto a line by themselves.
+  const groups = []
+  for (const word of text.split(' ')) {
+    const last = groups[groups.length - 1]
+    if (word === ')' && last) last.push(word)
+    else if (last && last[last.length - 1] === '(') last.push(word)
+    else groups.push([word])
+  }
   return (
     <Tag ref={ref} className={`split-chars ${inView && ready ? 'is-in' : ''} ${className}`} aria-label={text}>
-      {text.split(' ').map((word, wi, arr) => (
-        <span key={wi} className="word" aria-hidden="true">
-          {[...word].map((c, ci) => (
-            <span key={ci} className="c" style={{ '--d': `${delay + n++ * step}ms` }}>
-              {c}
+      {groups.map((group, gi) => (
+        <span key={gi} className="word" aria-hidden="true">
+          {group.map((word, wi) => (
+            <span key={wi}>
+              {[...word].map((c, ci) => (
+                <span key={ci} className="c" style={{ '--d': `${delay + n++ * step}ms` }}>
+                  {c}
+                </span>
+              ))}
+              {wi < group.length - 1 ? <span className="sp">&nbsp;</span> : null}
             </span>
           ))}
-          {wi < arr.length - 1 ? <span className="sp">&nbsp;</span> : null}
+          {gi < groups.length - 1 ? <span className="sp">&nbsp;</span> : null}
         </span>
       ))}
     </Tag>
